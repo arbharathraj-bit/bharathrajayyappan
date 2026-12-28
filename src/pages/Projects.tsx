@@ -1,5 +1,5 @@
 import React from 'react';
-import { Microscope, Leaf, Calendar, ExternalLink, Beaker, Zap } from 'lucide-react';
+import { Microscope, Leaf, Calendar, ExternalLink, Beaker, Zap, Globe, Dna } from 'lucide-react';
 
 const Projects = () => {
   const projects = [
@@ -39,6 +39,55 @@ const Projects = () => {
     }
   ];
 
+  const liveProducts = [
+    {
+      name: "RGNav — R-Gene Navigator",
+      url: "https://rgnav.online",
+      tagline: "Detect resistance genes in any plant",
+      description: "A web platform that finds plant resistance (R) genes for any species and shows each gene's AlphaFold 3D structure. Built by BioBrigade for plant breeders and researchers.",
+      features: [
+        "Benchmarked on RefPlantNLR: 99.8% sensitivity (414/415 validated NLRs), 100% class accuracy",
+        "Compare two plant species side by side, or batch-detect across many",
+        "Annotate your own proteome from a protein FASTA",
+        "R-gene stacking advisor for breeding resistance"
+      ],
+      tags: ["Bioinformatics", "AlphaFold", "Plant Immunity", "Web App"]
+    },
+    {
+      name: "BioBrigade",
+      url: "https://biobrigade.in",
+      tagline: "The team behind RGNav",
+      description: "The venture that builds and runs RGNav.",
+      features: [],
+      tags: ["Startup", "Bioinformatics"]
+    },
+    {
+      name: "BioPipeline",
+      url: "https://biopipeline.online",
+      tagline: "Live web project",
+      description: "A live project hosted at biopipeline.online.",
+      features: [],
+      tags: ["Web App"]
+    }
+  ];
+
+  const monthsBetween = (period: string) => {
+    const [start, end] = period.split('–').map((p) => p.trim());
+    const parse = (d: string) => {
+      const [day, month, year] = d.split('/').map(Number);
+      return new Date(year, month - 1, day);
+    };
+    const from = parse(start);
+    const to = end === 'Current' ? new Date() : parse(end);
+    const months = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
+    if (months >= 12) {
+      const years = Math.floor(months / 12);
+      const rest = months % 12;
+      return `${years} yr${years > 1 ? 's' : ''}${rest ? ` ${rest} mo` : ''}`;
+    }
+    return `${months} months`;
+  };
+
   const getColorClasses = (color: string) => {
     switch (color) {
       case 'green':
@@ -74,12 +123,68 @@ const Projects = () => {
         {/* Header */}
         <div className="text-center mb-16">
           <h1 className="text-5xl font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent mb-6">
-            Research Projects
+            Projects
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Innovative biotechnology research focused on environmental sustainability and genetic engineering solutions.
+            Live bioinformatics software and biotechnology research for environmental sustainability.
           </p>
         </div>
+
+        {/* Live Software */}
+        <div className="mb-16">
+          <h2 className="text-3xl font-bold text-gray-800 mb-8 flex items-center gap-3">
+            <Globe className="w-8 h-8 text-green-600" />
+            Live Software
+          </h2>
+          <div className="grid lg:grid-cols-3 gap-6">
+            {liveProducts.map((product, index) => (
+              <a
+                key={product.url}
+                href={product.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group bg-white p-6 rounded-2xl border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col ${index === 0 ? 'lg:col-span-3' : ''}`}
+              >
+                <div className="flex items-start justify-between gap-4 mb-3">
+                  <div className="flex items-center gap-3">
+                    <div className="p-3 bg-gradient-to-br from-green-600 to-blue-600 rounded-xl text-white">
+                      <Dna className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-gray-800">{product.name}</h3>
+                      <p className="text-green-600 text-sm font-medium">{product.tagline}</p>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-5 h-5 text-gray-400 group-hover:text-green-600 flex-shrink-0" />
+                </div>
+                <p className="text-gray-600 leading-relaxed mb-4">{product.description}</p>
+                {product.features.length > 0 && (
+                  <ul className="grid md:grid-cols-2 gap-2 mb-4">
+                    {product.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3 text-gray-600 text-sm">
+                        <div className="w-2 h-2 bg-green-500 rounded-full mt-1.5 flex-shrink-0"></div>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="flex flex-wrap gap-2 mt-auto">
+                  {product.tags.map((tag) => (
+                    <span key={tag} className="px-3 py-1 bg-gray-50 text-gray-700 text-xs rounded-full border border-gray-200">
+                      {tag}
+                    </span>
+                  ))}
+                  <span className="px-3 py-1 text-xs text-blue-600 font-medium">{product.url.replace('https://', '')}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <h2 className="text-3xl font-bold text-gray-800 mb-8 flex items-center gap-3">
+          <Microscope className="w-8 h-8 text-blue-600" />
+          Research
+        </h2>
 
         {/* Projects Grid */}
         <div className="space-y-12">
@@ -158,7 +263,7 @@ const Projects = () => {
                         <div className="flex justify-between items-center">
                           <span className="text-gray-500 text-sm">Duration</span>
                           <span className="font-medium text-gray-800">
-                            {project.period.includes('Current') ? '8+ months' : '11 months'}
+                            {monthsBetween(project.period)}
                           </span>
                         </div>
                         <div className="flex justify-between items-center">

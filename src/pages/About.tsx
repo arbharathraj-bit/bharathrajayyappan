@@ -20,9 +20,9 @@ const About = () => {
           <div className="relative">
             <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-xl">
               <img 
-                src="https://media.licdn.com/dms/image/v2/D5635AQEF18tJ6dXEQg/profile-framedphoto-shrink_200_200/profile-framedphoto-shrink_200_200/0/1733153036191?e=1757174400&v=beta&t=fLhHyCC2Yrm6Z8OcgMFrcD0nUDL-cYWsa9opJrlfvcg" 
+                src="/profile.jpg" 
                 alt="Bharathraj Ayyappan" 
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
             </div>
             <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-gradient-to-r from-green-600 to-blue-600 rounded-full flex items-center justify-center">
