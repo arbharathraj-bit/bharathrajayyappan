@@ -76,10 +76,8 @@ const Contact = () => (
           <MapPin className="w-5 h-5" />
         </div>
         <div>
-          <h3 className="font-semibold text-slate-900">Address</h3>
-          <p className="mt-1 text-sm text-slate-600 leading-relaxed">
-            15/18 Ashwin Aditya apt 15/53, Dr Ranga road, Mylapore, Chennai 600004, India
-          </p>
+          <h3 className="font-semibold text-slate-900">Location</h3>
+          <p className="mt-1 text-sm text-slate-600 leading-relaxed">Kaunas, Lithuania</p>
         </div>
       </Card>
     </Container>

@@ -3,7 +3,7 @@ import { ArrowRight, Dna, FlaskConical, Leaf, Rocket } from 'lucide-react';
 import { Container, Card, PageHeader, SectionTitle } from '../components/ui';
 
 const facts = [
-  { label: 'Based in', value: 'Chennai, India' },
+  { label: 'Based in', value: 'Kaunas, Lithuania' },
   { label: 'Nationality', value: 'Indian' },
   { label: 'Born', value: 'June 21, 2003' },
 ];

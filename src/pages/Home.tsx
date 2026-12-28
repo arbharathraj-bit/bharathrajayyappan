@@ -18,7 +18,7 @@ const highlights = [
   {
     date: 'January 2025',
     title: 'MATLAB for Lifescience',
-    text: '"Unlocking Bioengineering Potential" workshop by ARK INFOSOLUTIONS.',
+    text: 'Attended the "Unlocking Bioengineering Potential" workshop by ARK INFOSOLUTIONS.',
   },
 ];
 
@@ -41,7 +41,7 @@ const Home = () => (
           </p>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500">
             <span className="inline-flex items-center gap-2">
-              <MapPin className="w-4 h-4" /> Chennai, India
+              <MapPin className="w-4 h-4" /> Kaunas, Lithuania
             </span>
             <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-2 hover:text-emerald-700">
               <Mail className="w-4 h-4" /> {contact.email}
