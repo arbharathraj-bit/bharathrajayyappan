@@ -1,151 +1,175 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Calendar, Award, ChevronRight, Microscope, Leaf } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MapPin, Mail } from 'lucide-react';
+import { Container, Card, SectionTitle, StatusBadge } from '../components/ui';
+import { ventures } from '../data/ventures';
+import { bioBrigade, contact } from '../data/profile';
 
-const Home = () => {
-  return (
-    <div className="pt-24">
-      {/* Hero Section */}
-      <section className="pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center">
-            <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-green-600 via-blue-600 to-green-800 bg-clip-text text-transparent mb-6 animate-fade-in">
-              Bharathraj Ayyappan
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              Biotechnology Researcher & Environmental Innovation Entrepreneur
-            </p>
-            <div className="flex flex-wrap justify-center gap-6 text-gray-600 mb-12">
-              <div className="flex items-center gap-2 hover:text-green-600 transition-colors duration-200">
-                <MapPin className="w-5 h-5" />
-                <span>Chennai, India</span>
-              </div>
-              <div className="flex items-center gap-2 hover:text-green-600 transition-colors duration-200">
-                <Calendar className="w-5 h-5" />
-                <span>Born June 21, 2003</span>
-              </div>
-              <div className="flex items-center gap-2 hover:text-green-600 transition-colors duration-200">
-                <Award className="w-5 h-5" />
-                <span>Indian National</span>
-              </div>
-            </div>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-green-600 to-blue-600 text-white px-8 py-3 rounded-full hover:shadow-lg transition-all duration-200 transform hover:-translate-y-1"
-              >
-                Explore My Work
-                <ChevronRight className="w-5 h-5" />
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 border-2 border-green-600 text-green-600 px-8 py-3 rounded-full hover:bg-green-600 hover:text-white transition-all duration-200 transform hover:-translate-y-1"
-              >
-                Get In Touch
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+const highlights = [
+  {
+    date: 'November 2024',
+    title: 'FUTUREPRENEUR 2024',
+    text: 'Pitched Bio Carbon Capturing, a BioBrigade venture, at FUTUREPRENEUR 2024 by TN Chamber Madurai.',
+  },
+  {
+    date: 'October 2024',
+    title: 'GENESIS 24 & BIOCIENCIA 2024',
+    text: 'Presented research on plastic biodegradation using genetically modified Pseudomonas aeruginosa.',
+  },
+  {
+    date: 'January 2025',
+    title: 'MATLAB for Lifescience',
+    text: '"Unlocking Bioengineering Potential" workshop by ARK INFOSOLUTIONS.',
+  },
+];
 
-      {/* Quick Overview */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-center mb-12 text-gray-800">What I Do</h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-2xl border border-green-200 hover:shadow-lg transition-all duration-300">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 bg-green-600 rounded-xl text-white">
-                  <Microscope className="w-8 h-8" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-800">Genetic Engineering Research</h3>
-              </div>
-              <p className="text-gray-600 leading-relaxed mb-6">
-                Developing genetically modified microorganisms to solve environmental challenges, 
-                including plastic biodegradation using modified Pseudomonas aeruginosa.
-              </p>
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-2 text-green-600 font-medium hover:text-green-700 transition-colors duration-200"
-              >
-                View Research Projects
-                <ChevronRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl border border-blue-200 hover:shadow-lg transition-all duration-300">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 bg-blue-600 rounded-xl text-white">
-                  <Leaf className="w-8 h-8" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-800">Environmental Innovation</h3>
-              </div>
-              <p className="text-gray-600 leading-relaxed mb-6">
-                Creating sustainable biotechnology solutions including bio carbon capturing 
-                systems that convert CO2 into biofuels as diesel alternatives.
-              </p>
-              <Link
-                to="/achievements"
-                className="inline-flex items-center gap-2 text-blue-600 font-medium hover:text-blue-700 transition-colors duration-200"
-              >
-                View Achievements
-                <ChevronRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Recent Highlights */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-center mb-12 text-gray-800">Recent Highlights</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
-              <div className="text-green-600 text-sm font-medium mb-2">January 2025</div>
-              <h3 className="text-lg font-bold text-gray-800 mb-3">MATLAB Workshop</h3>
-              <p className="text-gray-600 text-sm">
-                Attending "MATLAB for Lifescience: Unlocking Bioengineering Potential" workshop by ARK INFOSOLUTIONS.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
-              <div className="text-blue-600 text-sm font-medium mb-2">November 2024</div>
-              <h3 className="text-lg font-bold text-gray-800 mb-3">Startup Pitch</h3>
-              <p className="text-gray-600 text-sm">
-                Presented Bio Carbon Capturing pitchdeck at FUTUREPRENEUR 2024 by TN CHAMBER MADURAI.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
-              <div className="text-purple-600 text-sm font-medium mb-2">October 2024</div>
-              <h3 className="text-lg font-bold text-gray-800 mb-3">Research Presentations</h3>
-              <p className="text-gray-600 text-sm">
-                Presented plastic biodegradation research at BIOCIENCIA 2024 and GENESIS 24 conferences.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Call to Action */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-green-600 to-blue-600 text-white">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-6">Ready to Collaborate?</h2>
-          <p className="text-xl mb-8 opacity-90 max-w-3xl mx-auto">
-            Let's work together on innovative biotechnology solutions that can make a positive impact on our environment.
+const Home = () => (
+  <>
+    {/* Hero */}
+    <section className="pt-32 pb-16 md:pt-40 md:pb-24">
+      <Container className="grid md:grid-cols-[1fr_auto] gap-12 items-center">
+        <div>
+          <p className="inline-flex items-center gap-2 text-sm font-medium text-emerald-800 bg-emerald-50 ring-1 ring-emerald-200 px-3 py-1 rounded-full mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            Founder of BioBrigade
           </p>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 bg-white text-green-600 px-8 py-3 rounded-full font-medium hover:shadow-lg transition-all duration-200 transform hover:-translate-y-1"
-          >
-            Start a Conversation
-            <ChevronRight className="w-5 h-5" />
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900">
+            Bharathraj Ayyappan
+          </h1>
+          <p className="mt-5 text-lg sm:text-xl text-slate-600 max-w-xl leading-relaxed">
+            Biotechnology researcher building AI and cloud bioinformatics tools at BioBrigade, with research in genetic
+            engineering for plastic biodegradation and carbon capture.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500">
+            <span className="inline-flex items-center gap-2">
+              <MapPin className="w-4 h-4" /> Chennai, India
+            </span>
+            <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-2 hover:text-emerald-700">
+              <Mail className="w-4 h-4" /> {contact.email}
+            </a>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-2 bg-emerald-700 text-white px-5 py-3 rounded-lg font-semibold hover:bg-emerald-800 transition-colors"
+            >
+              View my work <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 bg-white text-slate-800 ring-1 ring-slate-300 px-5 py-3 rounded-lg font-semibold hover:bg-slate-50 transition-colors"
+            >
+              Get in touch
+            </Link>
+          </div>
+        </div>
+        <div className="order-first md:order-none justify-self-start md:justify-self-end">
+          <div className="relative">
+            <div className="absolute -inset-2 md:-inset-3 rounded-[2rem] bg-gradient-to-br from-emerald-100 to-sky-100" aria-hidden />
+            <img
+              src="/profile.jpg"
+              alt="Portrait of Bharathraj Ayyappan"
+              className="relative w-36 h-44 md:w-64 md:h-72 object-cover object-top rounded-3xl shadow-sm"
+            />
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    {/* BioBrigade */}
+    <section className="py-16 bg-white border-y border-slate-200">
+      <Container>
+        <SectionTitle
+          title="BioBrigade"
+          description={bioBrigade.summary}
+          action={
+            <a
+              href={bioBrigade.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+            >
+              biobrigade.in <ArrowUpRight className="w-4 h-4" />
+            </a>
+          }
+        />
+        <div className="grid md:grid-cols-3 gap-4">
+          {ventures.map((venture) => {
+            const inner = (
+              <>
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-semibold text-slate-900">{venture.name}</h3>
+                  {venture.url && <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-700 flex-shrink-0" />}
+                </div>
+                <p className="mt-1 text-sm text-slate-600 leading-relaxed">{venture.tagline}</p>
+                <div className="mt-4">
+                  <StatusBadge live={venture.live}>{venture.live ? 'Live' : 'In development'}</StatusBadge>
+                </div>
+              </>
+            );
+            const cls = 'group block p-5 rounded-xl border border-slate-200 bg-slate-50/60 transition-colors';
+            return venture.url ? (
+              <a key={venture.name} href={venture.url} target="_blank" rel="noopener noreferrer" className={`${cls} hover:border-emerald-300 hover:bg-white`}>
+                {inner}
+              </a>
+            ) : (
+              <div key={venture.name} className={cls}>
+                {inner}
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-slate-600">{bioBrigade.pilot}.</p>
+          <Link to="/projects" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-emerald-700">
+            All projects <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-      </section>
-    </div>
-  );
-};
+      </Container>
+    </section>
+
+    {/* Highlights */}
+    <section className="py-16">
+      <Container>
+        <SectionTitle
+          title="Recent highlights"
+          action={
+            <Link to="/achievements" className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-emerald-700">
+              All achievements <ArrowRight className="w-4 h-4" />
+            </Link>
+          }
+        />
+        <div className="grid md:grid-cols-3 gap-4">
+          {highlights.map((item) => (
+            <Card key={item.title} className="p-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">{item.date}</p>
+              <h3 className="mt-2 font-semibold text-slate-900">{item.title}</h3>
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed">{item.text}</p>
+            </Card>
+          ))}
+        </div>
+      </Container>
+    </section>
+
+    {/* CTA */}
+    <section>
+      <Container>
+        <div className="rounded-2xl bg-slate-900 px-6 py-12 sm:px-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div>
+            <h2 className="text-2xl font-bold text-white">Let's work together</h2>
+            <p className="mt-2 text-slate-300 max-w-xl">
+              Research collaborations, BioBrigade pilot partnerships, or a conversation about biotechnology.
+            </p>
+          </div>
+          <Link
+            to="/contact"
+            className="inline-flex items-center justify-center gap-2 bg-white text-slate-900 px-5 py-3 rounded-lg font-semibold hover:bg-slate-100 transition-colors"
+          >
+            Contact me <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </Container>
+    </section>
+  </>
+);
 
 export default Home;
