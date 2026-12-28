@@ -1,5 +1,5 @@
 import React from 'react';
-import { Microscope, Leaf, Calendar, ExternalLink, Beaker, Zap, Globe, Dna } from 'lucide-react';
+import { Microscope, Leaf, Calendar, ExternalLink, Beaker, Zap, Dna } from 'lucide-react';
 
 const Projects = () => {
   const projects = [
@@ -19,32 +19,17 @@ const Projects = () => {
       ],
       technologies: ["Genetic Engineering", "Enzyme Technology", "Microbiology", "Environmental Biotechnology"],
       impact: "Could revolutionize plastic waste management by providing a biological solution to plastic pollution"
-    },
-    {
-      title: "Bio Carbon Capturing",
-      period: "01/05/2024 – Current",
-      status: "Active Startup",
-      description: "Creation of startup which works on creating a genetically modified Synecococus which captures carbon dioxide and converts them into biofuels which can be monitized as an alternative for diesel",
-      icon: <Leaf className="w-8 h-8" />,
-      color: "blue",
-      details: [
-        "Genetic modification of Synechococcus cyanobacteria",
-        "Enhanced CO2 capture and conversion capabilities",
-        "Production of biofuels as diesel alternatives",
-        "Commercial viability and scalability focus",
-        "Startup development and business model creation"
-      ],
-      technologies: ["Synthetic Biology", "Carbon Capture", "Biofuel Production", "Entrepreneurship"],
-      impact: "Addresses climate change by capturing CO2 while producing sustainable fuel alternatives"
     }
   ];
 
-  const liveProducts = [
+  const ventures = [
     {
       name: "BioPipeline",
       url: "https://biopipeline.online",
-      tagline: "BioBrigade's flagship: plant molecular docking",
+      status: "Live",
+      tagline: "Flagship product: plant molecular docking",
       description: "Enter a plant's scientific name, such as Curcuma longa, and BioPipeline identifies its key bioactive compounds, maps them to human protein targets and ranks them by predicted binding affinity, with AI-generated efficacy and safety notes and downloadable reports.",
+      icon: <Dna className="w-6 h-6" />,
       features: [
         "Bioactive compound discovery from any plant species",
         "Human protein target mapping ranked by predicted binding affinity",
@@ -58,25 +43,32 @@ const Projects = () => {
     {
       name: "RGNav — R-Gene Navigator",
       url: "https://rgnav.online",
+      status: "Live",
       tagline: "Detect resistance genes in any plant",
-      description: "A web platform that finds plant resistance (R) genes for any species and shows each gene's AlphaFold 3D structure. Built by BioBrigade for plant breeders and researchers.",
+      description: "Finds plant resistance (R) genes for any species and shows each gene's AlphaFold 3D structure, for plant breeders and researchers.",
+      icon: <Dna className="w-6 h-6" />,
       features: [
         "Benchmarked on RefPlantNLR: 99.8% sensitivity (414/415 validated NLRs), 100% class accuracy",
         "Compare two plant species side by side, or batch-detect across many",
         "Annotate your own proteome from a protein FASTA",
         "R-gene stacking advisor for breeding resistance"
       ],
-      tags: ["Bioinformatics", "AlphaFold", "Plant Immunity", "Web App"]
+      tags: ["Bioinformatics", "AlphaFold", "Plant Immunity"]
     },
     {
-      name: "BioBrigade",
-      url: "https://biobrigade.in",
-      tagline: "AI and cloud bioinformatics startup",
-      description: "One browser-based computational biology platform for research labs, hospitals, and biotech, pharma and agricultural teams. 11 specialised products are planned across drug discovery, antimicrobial resistance, rare disease diagnostics and crop science; BioPipeline and RGNav are live.",
+      name: "Bio Carbon Capturing",
+      url: "",
+      status: "In development · since May 2024",
+      tagline: "Engineered cyanobacteria that turn CO₂ into biofuel",
+      description: "A genetically modified Synechococcus that captures carbon dioxide and converts it into biofuel that can be sold as an alternative to diesel.",
+      icon: <Leaf className="w-6 h-6" />,
       features: [
-        "Now inviting pilot partners in India and Europe"
+        "Genetic modification of Synechococcus cyanobacteria",
+        "Enhanced CO₂ capture and conversion",
+        "Biofuel production as a diesel alternative",
+        "Focus on commercial viability and scale"
       ],
-      tags: ["Startup", "AI", "Cloud", "Bioinformatics"]
+      tags: ["Synthetic Biology", "Carbon Capture", "Biofuels"]
     }
   ];
 
@@ -135,58 +127,93 @@ const Projects = () => {
             Projects
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Live bioinformatics software and biotechnology research for environmental sustainability.
+            BioBrigade, my AI and bioinformatics startup, and my biotechnology research.
           </p>
         </div>
 
-        {/* Live Software */}
+        {/* BioBrigade */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-800 mb-8 flex items-center gap-3">
-            <Globe className="w-8 h-8 text-green-600" />
-            Live Software
-          </h2>
-          <div className="grid lg:grid-cols-2 gap-6">
-            {liveProducts.map((product, index) => (
+          <div className="bg-gradient-to-br from-green-600 to-blue-600 text-white p-8 rounded-2xl shadow-xl mb-6">
+            <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+              <div>
+                <p className="uppercase tracking-wider text-sm text-green-100 font-semibold mb-1">My startup</p>
+                <h2 className="text-4xl font-bold">BioBrigade</h2>
+                <p className="text-green-50 font-medium mt-1">AI and cloud bioinformatics startup</p>
+              </div>
               <a
-                key={product.url}
-                href={product.url}
+                href="https://biobrigade.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group bg-white p-6 rounded-2xl border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col ${index === 0 ? 'lg:col-span-2' : ''}`}
+                className="inline-flex items-center gap-2 bg-white text-green-700 font-semibold px-5 py-2 rounded-full hover:shadow-lg transition-all duration-200"
               >
-                <div className="flex items-start justify-between gap-4 mb-3">
-                  <div className="flex items-center gap-3">
-                    <div className="p-3 bg-gradient-to-br from-green-600 to-blue-600 rounded-xl text-white">
-                      <Dna className="w-6 h-6" />
+                biobrigade.in <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+            <p className="text-lg text-white/90 leading-relaxed max-w-4xl">
+              One browser-based computational biology platform for research labs, hospitals, and biotech, pharma and
+              agricultural teams. 11 specialised products are planned across drug discovery, antimicrobial resistance,
+              rare disease diagnostics and crop science. BioPipeline and RGNav are live, and Bio Carbon Capturing is in
+              development.
+            </p>
+            <p className="mt-4 inline-block bg-white/15 px-4 py-2 rounded-full text-sm font-medium">
+              Now inviting pilot partners in India and Europe
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-6">
+            {ventures.map((venture, index) => {
+              const live = venture.status === 'Live';
+              const cardClass = `group bg-white p-6 rounded-2xl border border-gray-100 shadow-lg flex flex-col transition-all duration-300 ${venture.url ? 'hover:shadow-xl hover:-translate-y-1' : ''} ${index === 0 ? 'lg:col-span-2' : ''}`;
+              const body = (
+                <>
+                  <div className="flex items-start justify-between gap-4 mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className="p-3 bg-gradient-to-br from-green-600 to-blue-600 rounded-xl text-white">
+                        {venture.icon}
+                      </div>
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-xl font-bold text-gray-800">{venture.name}</h3>
+                          <span className={`px-2 py-0.5 text-xs font-semibold rounded-full ${live ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}`}>
+                            {venture.status}
+                          </span>
+                        </div>
+                        <p className="text-green-600 text-sm font-medium">{venture.tagline}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-gray-800">{product.name}</h3>
-                      <p className="text-green-600 text-sm font-medium">{product.tagline}</p>
-                    </div>
+                    {venture.url && <ExternalLink className="w-5 h-5 text-gray-400 group-hover:text-green-600 flex-shrink-0" />}
                   </div>
-                  <ExternalLink className="w-5 h-5 text-gray-400 group-hover:text-green-600 flex-shrink-0" />
-                </div>
-                <p className="text-gray-600 leading-relaxed mb-4">{product.description}</p>
-                {product.features.length > 0 && (
+                  <p className="text-gray-600 leading-relaxed mb-4">{venture.description}</p>
                   <ul className="grid md:grid-cols-2 gap-2 mb-4">
-                    {product.features.map((feature) => (
+                    {venture.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-3 text-gray-600 text-sm">
                         <div className="w-2 h-2 bg-green-500 rounded-full mt-1.5 flex-shrink-0"></div>
                         <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
-                )}
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  {product.tags.map((tag) => (
-                    <span key={tag} className="px-3 py-1 bg-gray-50 text-gray-700 text-xs rounded-full border border-gray-200">
-                      {tag}
-                    </span>
-                  ))}
-                  <span className="px-3 py-1 text-xs text-blue-600 font-medium">{product.url.replace('https://', '')}</span>
+                  <div className="flex flex-wrap gap-2 mt-auto">
+                    {venture.tags.map((tag) => (
+                      <span key={tag} className="px-3 py-1 bg-gray-50 text-gray-700 text-xs rounded-full border border-gray-200">
+                        {tag}
+                      </span>
+                    ))}
+                    {venture.url && (
+                      <span className="px-3 py-1 text-xs text-blue-600 font-medium">{venture.url.replace('https://', '')}</span>
+                    )}
+                  </div>
+                </>
+              );
+              return venture.url ? (
+                <a key={venture.name} href={venture.url} target="_blank" rel="noopener noreferrer" className={cardClass}>
+                  {body}
+                </a>
+              ) : (
+                <div key={venture.name} className={cardClass}>
+                  {body}
                 </div>
-              </a>
-            ))}
+              );
+            })}
           </div>
         </div>
 
