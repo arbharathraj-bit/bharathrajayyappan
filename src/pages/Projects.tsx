@@ -41,6 +41,21 @@ const Projects = () => {
 
   const liveProducts = [
     {
+      name: "BioPipeline",
+      url: "https://biopipeline.online",
+      tagline: "BioBrigade's flagship: plant molecular docking",
+      description: "Enter a plant's scientific name, such as Curcuma longa, and BioPipeline identifies its key bioactive compounds, maps them to human protein targets and ranks them by predicted binding affinity, with AI-generated efficacy and safety notes and downloadable reports.",
+      features: [
+        "Bioactive compound discovery from any plant species",
+        "Human protein target mapping ranked by predicted binding affinity",
+        "AI-generated efficacy and safety notes, downloadable reports",
+        "Batch runs, comparisons and reverse search",
+        "Sequence and genome tools, phylogenetic trees",
+        "Built-in lab calculators"
+      ],
+      tags: ["Molecular Docking", "Drug Discovery", "Phytochemistry", "AI"]
+    },
+    {
       name: "RGNav — R-Gene Navigator",
       url: "https://rgnav.online",
       tagline: "Detect resistance genes in any plant",
@@ -56,18 +71,12 @@ const Projects = () => {
     {
       name: "BioBrigade",
       url: "https://biobrigade.in",
-      tagline: "The team behind RGNav",
-      description: "The venture that builds and runs RGNav.",
-      features: [],
-      tags: ["Startup", "Bioinformatics"]
-    },
-    {
-      name: "BioPipeline",
-      url: "https://biopipeline.online",
-      tagline: "Live web project",
-      description: "A live project hosted at biopipeline.online.",
-      features: [],
-      tags: ["Web App"]
+      tagline: "AI and cloud bioinformatics startup",
+      description: "One browser-based computational biology platform for research labs, hospitals, and biotech, pharma and agricultural teams. 11 specialised products are planned across drug discovery, antimicrobial resistance, rare disease diagnostics and crop science; BioPipeline and RGNav are live.",
+      features: [
+        "Now inviting pilot partners in India and Europe"
+      ],
+      tags: ["Startup", "AI", "Cloud", "Bioinformatics"]
     }
   ];
 
@@ -136,14 +145,14 @@ const Projects = () => {
             <Globe className="w-8 h-8 text-green-600" />
             Live Software
           </h2>
-          <div className="grid lg:grid-cols-3 gap-6">
+          <div className="grid lg:grid-cols-2 gap-6">
             {liveProducts.map((product, index) => (
               <a
                 key={product.url}
                 href={product.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group bg-white p-6 rounded-2xl border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col ${index === 0 ? 'lg:col-span-3' : ''}`}
+                className={`group bg-white p-6 rounded-2xl border border-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col ${index === 0 ? 'lg:col-span-2' : ''}`}
               >
                 <div className="flex items-start justify-between gap-4 mb-3">
                   <div className="flex items-center gap-3">
